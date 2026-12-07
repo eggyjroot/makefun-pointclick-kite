@@ -1,6 +1,8 @@
-/* The Kite Maker of Bukit Angin — page frame: the painted canvas fills the window, centred. */
-html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2438; }
-body { display: flex; align-items: center; justify-content: center; }
-#game { display: block; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); cursor: pointer; touch-action: none; box-shadow: 0 0 60px rgba(0,0,0,.55); }
+/* The Kite Maker of Bukit Angin — page frame: the 3D scene canvas and its 2D UI overlay
+   share one centred 16:9 stage; the overlay carries every hotspot, label and dialogue. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: radial-gradient(120% 90% at 50% 30%, #2c2a4a 0%, #1d2438 55%, #12101f 100%); }
+#game3d, #game { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); }
+#game3d { z-index: 0; box-shadow: 0 0 70px rgba(0,0,0,.6), 0 0 24px rgba(255,190,110,.08); }
+#game { z-index: 1; cursor: pointer; touch-action: none; }
 /* Read aloud, never shown: the status line screen readers announce. */
 #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
