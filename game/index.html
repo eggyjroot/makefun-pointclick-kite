@@ -1,25 +1,90 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Kite Maker of Bukit Angin — game point-and-click</title>
+<title>The Kite Maker of Bukit Angin — 3D</title>
 <link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
 </head>
 <body>
-<canvas id="game3d" width="1280" height="720" aria-hidden="true"></canvas>
-<canvas id="game" width="1280" height="720" aria-label="The Kite Maker of Bukit Angin: game point-and-click. Klik hotspot untuk berjalan, bicara, dan memakai benda."></canvas>
-<p id="status" role="status" aria-live="polite"></p>
-<script src="src/01-boot.js"></script>
-<script src="src/02-scenes.js"></script>
-<script src="src/03-characters.js"></script>
-<script src="src/04-dialogue.js"></script>
-<script src="src/05-puzzles.js"></script>
-<script src="src/06-inventory.js"></script>
-<script src="src/07-audio.js"></script>
-<script src="src/08-render-painted.js"></script>
-<script src="src/09-input-cursor.js"></script>
-<script src="src/10-shots.js"></script>
-<script src="src/11-render-3d.js"></script>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+
+<div id="labels"></div>
+
+<div id="hud-top">
+  <div id="objective-card" class="hud-card">
+    <div id="objective-scene">Chapter 1/3 · Kite Workshop Terrace</div>
+    <div id="objective-text">Goal: Mend Grandfather's torn kite</div>
+    <div id="objective-meta">
+      <span id="quest-progress">Puzzles 0/6 · 0%</span>
+      <span id="loc-chips">
+        <span class="loc-chip" data-scene="workshop">Workshop</span>
+        <span class="loc-chip" data-scene="market">Market</span>
+        <span class="loc-chip" data-scene="flags">Flag Terrace</span>
+        <span class="loc-chip" data-scene="summit">Summit</span>
+      </span>
+    </div>
+  </div>
+  <div id="wind-ribbon" class="hud-card">
+    <svg id="wind-wave" viewBox="0 0 60 24"><path d="M2 14c8-7 14 5 22 0s14-5 22 0 10 3 12 1" fill="none" stroke="#7fc8bc" stroke-width="3.4" stroke-linecap="round"/></svg>
+    <div id="wind-text">WIND <b>2</b> · STEADY</div>
+    <div id="wind-bars"></div>
+  </div>
+  <div id="hud-buttons">
+    <button id="btn-hint" class="hud-btn">Hint</button>
+    <button id="btn-journal" class="hud-btn">Journal</button>
+    <button id="btn-hotspots" class="hud-btn">Hotspots</button>
+    <button id="btn-sound" class="hud-btn">Sound ✓</button>
+  </div>
+</div>
+
+<div id="journal-panel">
+  <div id="journal-head">
+    <span id="journal-title">Journal · Quest Log</span>
+    <span id="journal-progress">Puzzles 0/6 · 0%</span>
+  </div>
+  <div id="journal-bar"><div id="journal-bar-fill"></div></div>
+  <ul id="journal-list"></ul>
+  <div id="journal-foot">J closes the journal · Tab highlights hotspots · H gives a hint</div>
+</div>
+
+<div id="dialogue-panel">
+  <div id="dlg-head">
+    <span id="dlg-speaker">Sinta</span>
+    <span id="dlg-memory"></span>
+  </div>
+  <div id="dlg-text"></div>
+  <div id="dlg-choices"></div>
+</div>
+
+<div id="inventory"></div>
+
+<div id="controls-hint">Hover: labels show Look · Talk · Use · Take · Go &nbsp;·&nbsp; Click: walk &amp; act · Double-click: hurry · H: hint · J: journal · Tab: hotspots</div>
+
+<div id="ending-card">
+  <div id="ending-title">THE KITE FLIES!</div>
+  <div id="ending-badges"></div>
+  <div id="ending-stats"></div>
+  <div id="ending-sub">The Wind Festival begins — Grandfather's kite dances over Bukit Angin again.</div>
+  <div id="ending-gloss"></div>
+</div>
+
+<div id="onboarding">
+  <div id="onboarding-card">
+    <div id="onboarding-title">The Kite Maker<br>of Bukit Angin</div>
+    <div id="onboarding-sub">Mend Grandfather's kite, read the wind from the flags, and fly it before the sun sets.</div>
+    <div id="onboarding-controls">Click a person or object to walk there and act · Labels show Look / Talk / Use / Take / Go<br>H = hint · J = journal · Tab = highlight hotspots · Space = continue · 1–3 = choose</div>
+    <div id="onboarding-start">Click to start</div>
+    <button id="onboarding-continue">Continue saved game</button>
+  </div>
+</div>
+
+<div id="status" class="sr-only" aria-live="polite"></div>
+
+<script type="module" src="src/main.js"></script>
 </body>
 </html>
